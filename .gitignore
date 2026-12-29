@@ -1,0 +1,22 @@
+# build output and local files
+build/
+dist/
+keystore/
+previews/
+node_modules/
+andtools/
+ios/.build/
+ios/xtool/
+ios/Packages/
+ios/DerivedData/
+__pycache__/
+*.pyc
+.DS_Store
+
+# generated assets (see tools/fetch-assets.sh)
+app/src/main/assets/fonts/
+app/src/main/assets/js/data.js
+app/src/main/res/**/*.png
+ios/Sources/Adhkar/Web/
+ios/Resources/AppIcon.png
+tools/icon_preview.png
