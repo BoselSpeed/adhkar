@@ -1,7 +1,7 @@
 #!/bin/bash
 # Materialises the generated assets that are not stored in the repository:
 #   1) fonts:        app/src/main/assets/fonts/*.woff2   (tools/fetch-fonts.py)
-#   2) adhkar texts: app/src/main/assets/js/data.js      (joined from data/adhkar.part*.js)
+#   2) adhkar texts: app/src/main/assets/js/data.js      (data/adhkar.b64.*: gzip + base64)
 #   3) icons:        app/src/main/res/**/*.png and ios/Resources/AppIcon.png
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -10,11 +10,19 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 python3 "$ROOT/tools/fetch-fonts.py"
 
 # 2) adhkar texts
-DATA="$ROOT/app/src/main/assets/js/data.js"
-if [ ! -f "$DATA" ]; then
-    cat "$ROOT"/data/adhkar.part*.js > "$DATA"
-    echo "data.js ready"
-fi
+python3 - "$ROOT" <<'PY'
+import base64, glob, gzip, os, sys
+root = sys.argv[1]
+out = os.path.join(root, 'app', 'src', 'main', 'assets', 'js', 'data.js')
+if not os.path.exists(out):
+    parts = sorted(glob.glob(os.path.join(root, 'data', 'adhkar.b64.*')))
+    raw = b''.join(open(p, 'rb').read() for p in parts)
+    data = gzip.decompress(base64.b64decode(raw))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'wb') as fh:
+        fh.write(data)
+    print('data.js ready')
+PY
 
 # 3) icons (need Pillow, Arabic reshaping and the Amiri Bold font file)
 if [ ! -f "$ROOT/ios/Resources/AppIcon.png" ] || [ -z "$(ls "$ROOT"/app/src/main/res/mipmap-mdpi/*.png 2>/dev/null)" ]; then
