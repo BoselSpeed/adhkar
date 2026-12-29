@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" id="themeColor">
+<meta name="mobile-web-app-capable" content="yes">
+<title>أذكار</title>
+<script>
+try {
+  if (localStorage.getItem('adhkar.theme.v1') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- الشاشة الرئيسية: أبواب الكتاب -->
+<section id="home" class="screen home">
+  <header class="home-head motion-intro">
+    <!-- From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/hungry-impala-38
+         MIT License, Copyright (c) andrew-demchenk0, andrew-demchenk0 (A), andrew-demchenk0 (A) -->
+    <label class="theme-toggle home-theme">
+      <input type="checkbox" checked class="theme-toggle__input theme-btn" aria-label="التبديل إلى الأسود">
+      <svg class="theme-toggle__icon theme-toggle__icon--sun" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line><line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line><line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line></svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.3 4.9c.4-.2.6-.7.5-1.1s-.6-.8-1.1-.8c-4.9.1-8.7 4.1-8.7 9 0 5 4 9 9 9 3.8 0 7.1-2.4 8.4-5.9.2-.4 0-.9-.4-1.2s-.9-.2-1.2.1c-1 .9-2.3 1.4-3.7 1.4-3.1 0-5.7-2.5-5.7-5.7 0-1.9 1.1-3.8 2.9-4.8zm2.8 12.5c.5 0 1 0 1.4-.1-1.2 1.1-2.8 1.7-4.5 1.7-3.9 0-7-3.1-7-7 0-2.5 1.4-4.8 3.5-6-.7 1.1-1 2.4-1 3.8-.1 4.2 3.4 7.6 7.6 7.6z"></path></svg>
+    </label>
+    <button type="button" id="motionBtn" class="icon-btn motion-btn" aria-label="إيقاف حركة الزخرفة" aria-pressed="false">
+      <svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z"/></svg>
+    </button>
+    <div class="hero-mark" aria-hidden="true">
+      <span class="hero-glow"></span>
+      <svg class="hero-logo" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+        <rect x="61" y="61" width="78" height="78" rx="3"/>
+        <rect x="61" y="61" width="78" height="78" rx="3" transform="rotate(45 100 100)"/>
+        <circle cx="100" cy="100" r="27" stroke-width="1.6"/>
+      </svg>
+    </div>
+    <svg class="orn" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="5.5" y="5.5" width="13" height="13"/>
+      <rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)"/>
+    </svg>
+    <h1 class="brand">أذكار</h1>
+    <p class="brand-sub">حِصْنُ الْمُسْلِم</p>
+    <div class="divider" aria-hidden="true">
+      <i></i>
+      <svg class="orn xs" viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)"/></svg>
+      <i></i>
+    </div>
+  </header>
+
+  <button type="button" id="remindersBtn" class="reminders-entry">
+    <svg class="re-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 16H6c1.4-1.3 2-2.9 2-5a4 4 0 0 1 8 0c0 2.1.6 3.7 2 5z"/>
+      <path d="M10 19a2 2 0 0 0 4 0"/>
+      <path d="M12 4.5V7"/>
+    </svg>
+    <span class="re-body">
+      <span class="re-title">التذكير اليومي</span>
+      <span class="re-sub" id="reSub">الصباح ٧:٠٠ ص · المساء ٦:٠٠ م</span>
+    </span>
+    <svg class="sc-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+
+  <div id="favHead" class="home-sec-head fav-head" hidden>
+    <h2>المفضلة</h2>
+    <span aria-hidden="true">★</span>
+  </div>
+
+  <nav id="favList" class="home-cards" aria-label="المفضلة" hidden></nav>
+
+  <div id="favSep" class="fav-sep" hidden aria-hidden="true"></div>
+
+  <div class="home-sec-head">
+    <h2>أبواب الكتاب</h2>
+    <span id="bookMeta"></span>
+  </div>
+
+  <nav id="chapterList" class="home-cards" aria-label="أبواب الكتاب"></nav>
+
+  <p class="home-foot">اضغط على الصفحة مع كل مرة تقولها · للذكر التالي اسحب يمينًا أو اضغط «التالي»</p>
+</section>
+
+<!-- قارئ الأذكار: ذكر واحد في كل صفحة -->
+<section id="reader" class="screen reader" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <button type="button" id="backBtn" class="icon-btn" aria-label="رجوع إلى الرئيسية">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div class="topbar-center">
+        <h2 id="readerTitle">أذكار</h2>
+        <div id="readerMeta" class="sec-meta">١ / ١</div>
+      </div>
+      <!-- From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/hungry-impala-38
+           MIT License, Copyright (c) andrew-demchenk0, andrew-demchenk0 (A), andrew-demchenk0 (A) -->
+      <label class="theme-toggle">
+        <input type="checkbox" checked class="theme-toggle__input theme-btn" aria-label="التبديل إلى الأسود">
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line><line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line><line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line></svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.3 4.9c.4-.2.6-.7.5-1.1s-.6-.8-1.1-.8c-4.9.1-8.7 4.1-8.7 9 0 5 4 9 9 9 3.8 0 7.1-2.4 8.4-5.9.2-.4 0-.9-.4-1.2s-.9-.2-1.2.1c-1 .9-2.3 1.4-3.7 1.4-3.1 0-5.7-2.5-5.7-5.7 0-1.9 1.1-3.8 2.9-4.8zm2.8 12.5c.5 0 1 0 1.4-.1-1.2 1.1-2.8 1.7-4.5 1.7-3.9 0-7-3.1-7-7 0-2.5 1.4-4.8 3.5-6-.7 1.1-1 2.4-1 3.8-.1 4.2 3.4 7.6 7.6 7.6z"></path></svg>
+      </label>
+    </div>
+    <!-- From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/plastic-owl-22
+         MIT License, Copyright (c) andrew-demchenk0, andrew-demchenk0 (A), andrew-demchenk0 (A) -->
+    <div class="topbar-actions">
+      <button type="button" id="resetBtn" class="refresh-btn" aria-label="إعادة العدّ">
+        <span class="refresh-btn__text">إعادة</span>
+        <span class="refresh-btn__icon"><svg class="refresh-btn__svg" height="48" viewBox="0 0 48 48" width="48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M35.3 12.7c-2.89-2.9-6.88-4.7-11.3-4.7-8.84 0-15.98 7.16-15.98 16s7.14 16 15.98 16c7.45 0 13.69-5.1 15.46-12h-4.16c-1.65 4.66-6.07 8-11.3 8-6.63 0-12-5.37-12-12s5.37-12 12-12c3.31 0 6.28 1.38 8.45 3.55l-6.45 6.45h14v-14l-4.7 4.7z"></path><path d="M0 0h48v48h-48z" fill="none"></path></svg></span>
+      </button>
+    </div>
+    <div class="topbar-progress" aria-hidden="true"><i id="secBar"></i></div>
+  </header>
+
+  <div id="viewport" class="viewport"></div>
+</section>
+
+<!-- شاشة التذكير اليومي -->
+<section id="reminders" class="screen section reminders" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <button type="button" id="remBackBtn" class="icon-btn" aria-label="رجوع إلى الرئيسية">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div class="topbar-center">
+        <h2>التذكير اليومي</h2>
+        <div class="sec-meta">إشعار في الوقت الذي تختاره</div>
+      </div>
+      <span class="icon-slot" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main class="rem-list">
+    <p class="rem-intro">اختر الوقت الذي يصلك فيه التذكير كل يوم، وأوقفه متى شئت.</p>
+
+    <article class="rem-card" data-key="morning">
+      <div class="rem-head">
+        <span class="sc-icon sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+        </span>
+        <div class="rem-name">
+          <h3>أذكار الصباح</h3>
+          <p id="rem-morning-state">تذكير يومي</p>
+        </div>
+        <!-- From Uiverse.io by catraco - https://uiverse.io/catraco/brown-dodo-68
+             MIT License, Copyright (c) catraco (Catraco) -->
+        <label class="bell-toggle">
+          <input type="checkbox" class="bell-toggle__input" id="rem-morning-on" aria-label="تفعيل تذكير أذكار الصباح">
+          <svg class="bell-toggle__bell bell-toggle__bell--regular" xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 0c-17.7 0-32 14.3-32 32V49.9C119.5 61.4 64 124.2 64 200v33.4c0 45.4-15.5 89.5-43.8 124.9L5.3 377c-5.8 7.2-6.9 17.1-2.9 25.4S14.8 416 24 416H424c9.2 0 17.6-5.3 21.6-13.6s2.9-18.2-2.9-25.4l-14.9-18.6C399.5 322.9 384 278.8 384 233.4V200c0-75.8-55.5-138.6-128-150.1V32c0-17.7-14.3-32-32-32zm0 96h8c57.4 0 104 46.6 104 104v33.4c0 47.9 13.9 94.6 39.7 134.6H72.3C98.1 328 112 281.3 112 233.4V200c0-57.4 46.6-104 104-104h8zm64 352H224 160c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7s18.7-28.3 18.7-45.3z"></path></svg>
+          <svg class="bell-toggle__bell bell-toggle__bell--solid" xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 0c-17.7 0-32 14.3-32 32V51.2C119 66 64 130.6 64 208v18.8c0 47-17.3 92.4-48.5 127.6l-7.4 8.3c-8.4 9.4-10.4 22.9-5.3 34.4S19.4 416 32 416H416c12.6 0 24-7.4 29.2-18.9s3.1-25-5.3-34.4l-7.4-8.3C401.3 319.2 384 273.9 384 226.8V208c0-77.4-55-142-128-156.8V32c0-17.7-14.3-32-32-32zm45.3 493.3c12-12 18.7-28.3 18.7-45.3H224 160c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7z"></path></svg>
+        </label>
+      </div>
+      <div class="rem-time">
+        <label for="rem-morning-time">وقت التذكير</label>
+        <input type="time" id="rem-morning-time" value="07:00" aria-label="وقت تذكير أذكار الصباح">
+      </div>
+    </article>
+
+    <article class="rem-card" data-key="evening">
+      <div class="rem-head">
+        <span class="sc-icon sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.2 14.6A8.6 8.6 0 1 1 9.4 3.8a7 7 0 0 0 10.8 10.8z"/>
+          </svg>
+        </span>
+        <div class="rem-name">
+          <h3>أذكار المساء</h3>
+          <p id="rem-evening-state">تذكير يومي</p>
+        </div>
+        <label class="bell-toggle">
+          <input type="checkbox" class="bell-toggle__input" id="rem-evening-on" aria-label="تفعيل تذكير أذكار المساء">
+          <svg class="bell-toggle__bell bell-toggle__bell--regular" xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 0c-17.7 0-32 14.3-32 32V49.9C119.5 61.4 64 124.2 64 200v33.4c0 45.4-15.5 89.5-43.8 124.9L5.3 377c-5.8 7.2-6.9 17.1-2.9 25.4S14.8 416 24 416H424c9.2 0 17.6-5.3 21.6-13.6s2.9-18.2-2.9-25.4l-14.9-18.6C399.5 322.9 384 278.8 384 233.4V200c0-75.8-55.5-138.6-128-150.1V32c0-17.7-14.3-32-32-32zm0 96h8c57.4 0 104 46.6 104 104v33.4c0 47.9 13.9 94.6 39.7 134.6H72.3C98.1 328 112 281.3 112 233.4V200c0-57.4 46.6-104 104-104h8zm64 352H224 160c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7s18.7-28.3 18.7-45.3z"></path></svg>
+          <svg class="bell-toggle__bell bell-toggle__bell--solid" xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 0c-17.7 0-32 14.3-32 32V51.2C119 66 64 130.6 64 208v18.8c0 47-17.3 92.4-48.5 127.6l-7.4 8.3c-8.4 9.4-10.4 22.9-5.3 34.4S19.4 416 32 416H416c12.6 0 24-7.4 29.2-18.9s3.1-25-5.3-34.4l-7.4-8.3C401.3 319.2 384 273.9 384 226.8V208c0-77.4-55-142-128-156.8V32c0-17.7-14.3-32-32-32zm45.3 493.3c12-12 18.7-28.3 18.7-45.3H224 160c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7z"></path></svg>
+        </label>
+      </div>
+      <div class="rem-time">
+        <label for="rem-evening-time">وقت التذكير</label>
+        <input type="time" id="rem-evening-time" value="18:00" aria-label="وقت تذكير أذكار المساء">
+      </div>
+    </article>
+
+    <p class="rem-note">يصل الإشعار كل يوم في الوقت المحدد.<br>إن لم يصل الإشعار فاسمح به من إعدادات الهاتف.</p>
+  </main>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
