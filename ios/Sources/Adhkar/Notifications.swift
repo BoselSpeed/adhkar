@@ -26,8 +26,9 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
-        let section = response.notification.request.content.userInfo["section"] as? String
-        if section == "morning" || section == "evening", let section {
+        let identifier = response.notification.request.identifier
+        let section = identifier.hasPrefix("adhkar.") ? String(identifier.dropFirst("adhkar.".count)) : ""
+        if section == "morning" || section == "evening" {
             Task { @MainActor in self.open(section) }
         }
         completionHandler()

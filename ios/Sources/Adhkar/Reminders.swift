@@ -63,10 +63,7 @@ enum Reminders {
         content.title = key == "morning" ? "أذكار الصباح" : "أذكار المساء"
         content.body = key == "morning" ? "حان وقت أذكار الصباح" : "حان وقت أذكار المساء"
         content.sound = .default
-        let partInfo: [String: String] = ["section": key]
-        content.userInfo = partInfo
-        let time = DateComponents(hour: setting.hour, minute: setting.minute)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: time, repeats: true)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: setting.hour, minute: setting.minute), repeats: true)
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
         center.add(request, withCompletionHandler: nil)
     }
