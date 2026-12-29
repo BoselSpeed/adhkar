@@ -1,0 +1,5 @@
+version: 1
+bundleID: com.adhkar.app
+product: Adhkar
+infoPath: Info.plist
+iconPath: Resources/AppIcon.png
