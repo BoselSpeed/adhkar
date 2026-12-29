@@ -87,7 +87,7 @@ bash build.sh          # الناتج: dist/Adhkar.apk
 
 - **ملفات لا تُحفظ في المستودع** (ينشئها `bash tools/fetch-assets.sh`، ويستدعيه `build.sh` تلقائيًا):
   - الخطوط `app/src/main/assets/fonts/*.woff2`: يُنزّلها `tools/fetch-fonts.py` من Google Fonts بإصدارات مثبّتة مع فحص SHA-256.
-  - نصوص الأذكار: `data/adhkar.part1.js` و`part2.js` و`part3.js` تُجمع في `app/src/main/assets/js/data.js`.
+  - نصوص الأذكار: الملفات `data/adhkar.b64.1` إلى `data/adhkar.b64.4` (مضغوطة gzip بترميز base64) تُفكّ إلى `app/src/main/assets/js/data.js`.
   - الأيقونات: `tools/make_icons.py` (تحتاج Pillow و arabic-reshaper و python-bidi وخط Amiri Bold) و`tools/make_stat_icon.py`.
 - مفتاح التوقيع `keystore/adhkar.keystore` غير موجود في المستودع العام. احتفظ بنسختك منه لتثبيت التحديثات فوق النسخة الحالية. بناء GitHub يولّد مفتاحًا جديدًا في كل مرة، فلا يثبّت فوق نسخة سابقة موقّعة بمفتاح آخر.
 - لمعاينة الواجهة في المتصفح: `python3 -m http.server 3001 --directory app/src/main/assets`.
@@ -119,6 +119,7 @@ ios/                                       مشروع آيفون (xtool)
 .github/workflows/
   ios-ipa.yml                              بناء IPA غير موقّع على macOS runner
   android-apk.yml                          بناء APK على Ubuntu runner
-data/adhkar.part*.js                       نصوص الأذكار مجزّأة، تُجمع في assets/js/data.js
+data/adhkar.b64.1..4                       نصوص الأذكار مضغوطة (gzip + base64)، تُفكّ إلى assets/js/data.js
 tools/fetch-assets.sh                      تجهيز الخطوط والنصوص والأيقونات
+ tools/ios-bridge-check.js                  فحص جسر آيفون في المتصفح
 ```
