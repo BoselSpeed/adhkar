@@ -2,8 +2,9 @@ name: Build iOS IPA (unsigned)
 
 # Builds an unsigned iPhone IPA (xtool) on a GitHub-hosted macOS runner.
 # Xcode and the iOS SDK are preinstalled, so no Apple ID or secrets are needed.
-# Download the IPA from the run's Artifacts, then sign it on the phone with
-# AltStore / SideStore / eSign using a free Apple ID.
+# Download the IPA from the run's Artifacts, then either sign it on the phone
+# with AltStore / SideStore / eSign using a free Apple ID (7 days), or install
+# it permanently with TrollStore on iOS 15.0-16.6.1, 16.7 RC or 17.0.
 
 on:
   push:

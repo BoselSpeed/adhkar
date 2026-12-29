@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "Adhkar",
     platforms: [
-        .iOS(.v17),
+        .iOS(.v15),
     ],
     products: [
         // An xtool project contains one library product that is the main app.
