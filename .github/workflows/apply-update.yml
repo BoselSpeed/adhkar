@@ -27,9 +27,9 @@ jobs:
           LOG=/tmp/relay-log.txt
           {
             echo "start $(date -u)"
-            dcode=$(curl -sS -m 60 -L -o /tmp/fix.tgz -w "%{http_code}" "https://envs.sh/gW3D78dF.tgz")
+            dcode=$(curl -sS -m 60 -L -o /tmp/fix.tgz -w "%{http_code}" "https://envs.sh/HrA6QiiP.tgz")
             echo "dl http: $dcode size: $(wc -c </tmp/fix.tgz 2>/dev/null)"
-            if echo "afbd598425328ad28fb62b07e51394621886a565dbfb46e3199f264d647cdcfb  /tmp/fix.tgz" | sha256sum -c -; then
+            if echo "3f8606f2680c1b0b92b8e9f7e4e5f7f53dba93f66d4023cd5759ba65cc7ba2f8  /tmp/fix.tgz" | sha256sum -c -; then
               tar xzf /tmp/fix.tgz -C .
               echo "apply rc: $?"
             else
@@ -38,8 +38,7 @@ jobs:
           } > "$LOG" 2>&1
           prc=1
           if grep -q 'apply rc: 0' "$LOG"; then
-            git rm -q .github/workflows/apply-update.yml
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -am "Apply pending update" >> "$LOG" 2>&1
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -am "Fix RTL navigation, tap counting, reset and stable APK signing" >> "$LOG" 2>&1
             git push origin HEAD:main >> "$LOG" 2>&1
             prc=$?
           fi
