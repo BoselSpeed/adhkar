@@ -1,9 +1,9 @@
 name: Build Android APK
 
 # Builds dist/Adhkar.apk with the Android SDK directly (no Gradle).
-# Signing key: generated fresh on every run (the private keystore is not in
-# this repository), so install the artifact on a clean device or uninstall
-# the previous version first.
+# Every build is signed with the same key, stored in the repository secret
+# ADHKAR_KEYSTORE_B64 (Base64 of keystore/adhkar.keystore), so new APKs
+# install over older ones as normal updates.
 
 on:
   push:
@@ -22,6 +22,18 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+
+      - name: Restore signing keystore
+        env:
+          KS_B64: ${{ secrets.ADHKAR_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS_B64" ]; then
+            echo "::error::Missing repository secret ADHKAR_KEYSTORE_B64 (Base64 of keystore/adhkar.keystore)"
+            exit 1
+          fi
+          mkdir -p keystore
+          printf '%s' "$KS_B64" | base64 -d > keystore/adhkar.keystore
+          ls -l keystore/adhkar.keystore
 
       - uses: actions/setup-java@v4
         with:
