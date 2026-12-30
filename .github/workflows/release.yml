@@ -1,0 +1,53 @@
+name: Publish apps (release)
+
+# Collects the newest successful APK and IPA builds and attaches them to the
+# GitHub release, so both apps can be downloaded from the repository's
+# Releases page: https://github.com/BoselSpeed/adhkar/releases
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v1.0.0
+    steps:
+      - name: Download newest successful builds
+        run: |
+          set -euo pipefail
+          apk_run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow android-apk.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          ios_run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ios-ipa.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          echo "Android run: $apk_run"
+          echo "iOS run: $ios_run"
+          gh run download "$apk_run" --repo "$GITHUB_REPOSITORY" -n Adhkar-APK -D dl/android
+          gh run download "$ios_run" --repo "$GITHUB_REPOSITORY" -n Adhkar-iOS-unsigned -D dl/ios
+          ls -l dl/android dl/ios
+
+      - name: Create release and upload assets
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+              dl/android/Adhkar.apk dl/ios/Adhkar-iOS.ipa
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "أذكار 1.0.0" \
+              --notes "تطبيق أذكار لـ Android و iPhone.
+
+- Adhkar.apk: تطبيق الأندرويد.
+- Adhkar-iOS.ipa: تطبيق الأيفون (غير موقّع). ثبّته مجاناً لمدة 7 أيام بـ AltStore / SideStore / eSign، أو بشكل دائم بـ TrollStore على iOS 15.0–16.6.1 أو 16.7 RC أو 17.0 (انظر TROLLSTORE.md)." \
+              dl/android/Adhkar.apk dl/ios/Adhkar-iOS.ipa
+          fi
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets \
+            -q '.url, (.assets[] | "\(.name) \(.size) bytes")'
