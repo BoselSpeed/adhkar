@@ -38,16 +38,8 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
-              dl/android/Adhkar.apk dl/ios/Adhkar-iOS.ipa
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber dl/android/Adhkar.apk dl/ios/Adhkar-iOS.ipa
           else
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "أذكار 1.0.0" \
-              --notes "تطبيق أذكار لـ Android و iPhone.
-
-- Adhkar.apk: تطبيق الأندرويد.
-- Adhkar-iOS.ipa: تطبيق الأيفون (غير موقّع). ثبّته مجاناً لمدة 7 أيام بـ AltStore / SideStore / eSign، أو بشكل دائم بـ TrollStore على iOS 15.0–16.6.1 أو 16.7 RC أو 17.0 (انظر TROLLSTORE.md)." \
-              dl/android/Adhkar.apk dl/ios/Adhkar-iOS.ipa
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "أذكار 1.0.0" --notes "تطبيق أذكار لـ Android و iPhone. Adhkar.apk لتطبيق الأندرويد. Adhkar-iOS.ipa لتطبيق الأيفون (غير موقّع): ثبّته مجانا لمدة 7 أيام بـ AltStore أو SideStore أو eSign، أو بشكل دائم بـ TrollStore على iOS 15.0-16.6.1 أو 16.7 RC أو 17.0 (انظر TROLLSTORE.md)." dl/android/Adhkar.apk dl/ios/Adhkar-iOS.ipa
           fi
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets \
-            -q '.url, (.assets[] | "\(.name) \(.size) bytes")'
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets -q '.url, (.assets[] | "\(.name) \(.size) bytes")'
