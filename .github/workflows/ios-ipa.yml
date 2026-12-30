@@ -41,3 +41,5 @@ jobs:
           name: Adhkar-iOS-unsigned
           path: dist/Adhkar-iOS.ipa
           if-no-files-found: error
+
+# Release v1.8.0 is refreshed automatically after this build succeeds.
