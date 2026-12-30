@@ -48,6 +48,8 @@ echo "== 5/6 zipalign"
 "$BT/zipalign" -f 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
 echo "== 6/6 sign"
+# In CI the same keystore is restored from the repository secret ADHKAR_KEYSTORE_B64
+# before this script runs, so every APK is signed with one stable key and updates install.
 if [ ! -f "$KS" ]; then
     keytool -genkeypair -keystore "$KS" -alias adhkar -keyalg RSA -keysize 2048 \
         -validity 10000 -storepass "$KS_PASS" -keypass "$KS_PASS" \

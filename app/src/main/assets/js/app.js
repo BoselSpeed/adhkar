@@ -336,7 +336,6 @@
   var animating = false;
   var drag = null;
   var suppressClickUntil = 0;
-  var resetArmed = 0;
   var hinted = false;
 
   function countOf(item) { return clamp(counts[item.id] || 0, 0, item.c); }
@@ -370,9 +369,9 @@
         '</div>' +
         foot +
         '<div class="page-nav">' +
-          '<button type="button" class="nav-btn" data-act="next"' + (idx >= total - 1 ? ' disabled' : '') + ' aria-label="الذكر التالي">التالي' + CHEV_R + '</button>' +
+          '<button type="button" class="nav-btn" data-act="prev"' + (idx <= 0 ? ' disabled' : '') + ' aria-label="الذكر السابق">' + CHEV_R + 'السابق</button>' +
           '<span class="page-pos">' + toAr(idx + 1) + ' / ' + toAr(total) + '</span>' +
-          '<button type="button" class="nav-btn" data-act="prev"' + (idx <= 0 ? ' disabled' : '') + ' aria-label="الذكر السابق">' + CHEV_L + 'السابق</button>' +
+          '<button type="button" class="nav-btn" data-act="next"' + (idx >= total - 1 ? ' disabled' : '') + ' aria-label="الذكر التالي">التالي' + CHEV_L + '</button>' +
         '</div>' +
       '</footer>';
   }
@@ -421,7 +420,6 @@
     viewport.innerHTML = '';
     currentEl = null;
     currentItem = null;
-    resetArmed = 0;
   }
 
   function showView(v) {
@@ -458,7 +456,7 @@
       hinted = true;
       var k = key;
       setTimeout(function () {
-        if (view === 'reader' && curKey === k) toast('اسحب يمينًا أو اضغط «التالي» للذكر التالي');
+        if (view === 'reader' && curKey === k) toast('اسحب يسارًا أو اضغط «التالي» للذكر التالي');
       }, 600);
     }
     return true;
@@ -502,7 +500,7 @@
       el.classList.add('just-done');
       setTimeout(function () { el.classList.remove('just-done'); }, 650);
       haptic(30);
-      toast(cur < order.length - 1 ? 'تمّ الذكر · اسحب يمينًا أو اضغط «التالي»' : 'تمّ الذكر');
+      toast(cur < order.length - 1 ? 'تمّ الذكر · اسحب يسارًا أو اضغط «التالي»' : 'تمّ الذكر');
     } else {
       haptic(9);
     }
@@ -524,17 +522,6 @@
     toast(wasFav ? 'أُزيل من المفضلة' : 'أُضيف إلى المفضلة');
   }
 
-  function armReset() {
-    var now = Date.now();
-    if (resetArmed && now - resetArmed < 3000) {
-      resetArmed = 0;
-      doReset();
-      return;
-    }
-    resetArmed = now;
-    toast('اضغط مرة أخرى لإعادة العدّ');
-  }
-
   function doReset() {
     if (view !== 'reader' || !curKey) return;
     COLLECTIONS[curKey].items.forEach(function (it) { counts[it.id] = 0; });
@@ -545,14 +532,15 @@
     toast('أُعيد العدّ');
   }
 
-  /* ===== التنقل بين الصفحات ===== */
+
+  /* ===== التنقل بين الصفحات: التالي إلى اليسار (اتجاه العربية) ===== */
   function startPreview(dir) {
     var ni = cur + dir;
     if (ni < 0 || ni >= order.length) return;
     var W = viewport.clientWidth || 1;
     var ne = makePage(order[ni], ni, order.length);
     ne.style.transition = 'none';
-    ne.style.transform = 'translateX(' + (dir > 0 ? -W : W) + 'px)';
+    ne.style.transform = 'translateX(' + (dir > 0 ? W : -W) + 'px)';
     viewport.appendChild(ne);
     drag.neighbor = ne;
   }
@@ -564,7 +552,7 @@
     animating = true;
     if (go && ne) {
       currentEl.style.transition = 'transform .26s cubic-bezier(.2,.8,.2,1)';
-      currentEl.style.transform = 'translateX(' + (go > 0 ? W : -W) + 'px)';
+      currentEl.style.transform = 'translateX(' + (go > 0 ? -W : W) + 'px)';
       ne.style.transition = 'transform .26s cubic-bezier(.2,.8,.2,1)';
       ne.style.transform = 'translateX(0)';
       var old = currentEl;
@@ -586,7 +574,7 @@
       currentEl.style.transform = 'translateX(0)';
       if (ne) {
         ne.style.transition = 'transform .24s cubic-bezier(.2,.8,.2,1)';
-        ne.style.transform = 'translateX(' + (dir.dir > 0 ? -W : W) + 'px)';
+        ne.style.transform = 'translateX(' + (dir.dir > 0 ? W : -W) + 'px)';
         setTimeout(function () {
           if (mySeq !== pageSeq) return;
           if (ne.parentNode) ne.parentNode.removeChild(ne);
@@ -613,13 +601,13 @@
     animating = true;
     var ne = makePage(order[ni], ni, order.length);
     ne.style.transition = 'none';
-    ne.style.transform = 'translateX(' + (dir > 0 ? -W : W) + 'px)';
+    ne.style.transform = 'translateX(' + (dir > 0 ? W : -W) + 'px)';
     viewport.appendChild(ne);
     currentEl.style.transition = 'none';
     void ne.offsetWidth;
     currentEl.style.transition = 'transform .26s cubic-bezier(.2,.8,.2,1)';
     ne.style.transition = 'transform .26s cubic-bezier(.2,.8,.2,1)';
-    currentEl.style.transform = 'translateX(' + (dir > 0 ? W : -W) + 'px)';
+    currentEl.style.transform = 'translateX(' + (dir > 0 ? -W : W) + 'px)';
     ne.style.transform = 'translateX(0)';
     var old = currentEl;
     setTimeout(function () {
@@ -636,25 +624,30 @@
     }, 270);
   }
 
-  /* ===== اللمس والسحب: إلى اليمين = التالي ===== */
-  viewport.addEventListener('pointerdown', function (e) {
+  /* ===== اللمس والسحب: إلى اليسار = التالي، وإلى اليمين = السابق ===== */
+  function dragStart(id, x, y, target) {
     if (view !== 'reader' || animating) return;
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: Date.now(), axis: null, dx: 0, dy: 0, dir: 1, moved: false, neighbor: null };
-  });
+    drag = {
+      id: id, x0: x, y0: y, t0: Date.now(), axis: null, dx: 0, dy: 0,
+      dir: 1, moved: false, neighbor: null, target: target, captured: false
+    };
+  }
 
-  window.addEventListener('pointermove', function (e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    var dx = e.clientX - drag.x0;
-    var dy = e.clientY - drag.y0;
+  function dragMove(id, x, y, ev) {
+    if (!drag || id !== drag.id) return;
+    var dx = x - drag.x0;
+    var dy = y - drag.y0;
     if (!drag.axis) {
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
       if (Math.abs(dx) > Math.abs(dy)) {
         drag.axis = 'x';
-        drag.dir = dx > 0 ? 1 : -1;
+        drag.dir = dx < 0 ? 1 : -1;
         drag.moved = true;
         suppressClickUntil = Date.now() + 450;
-        try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+        if (ev && ev.pointerId !== undefined && !drag.captured) {
+          drag.captured = true;
+          try { viewport.setPointerCapture(ev.pointerId); } catch (err) {}
+        }
         startPreview(drag.dir);
         if (currentEl) currentEl.style.transition = 'none';
       } else {
@@ -671,17 +664,21 @@
     drag.dx = d;
     if (currentEl) currentEl.style.transform = 'translateX(' + d + 'px)';
     if (drag.neighbor) {
-      drag.neighbor.style.transform = 'translateX(' + (drag.dir > 0 ? d - W : d + W) + 'px)';
+      drag.neighbor.style.transform = 'translateX(' + (drag.dir > 0 ? d + W : d - W) + 'px)';
     }
-    if (e.cancelable) e.preventDefault();
-  });
+    if (ev && ev.cancelable) ev.preventDefault();
+  }
 
-  function endDrag(e, cancelled) {
-    if (!drag || e.pointerId !== drag.id) return;
+  function isActionTarget(target) {
+    return !!(target && target.closest && target.closest('[data-act]'));
+  }
+
+  function dragEnd(id, cancelled) {
+    if (!drag || id !== drag.id) return;
     var d = drag;
     drag = null;
     if (d.axis === 'x') {
-      suppressClickUntil = Date.now() + 450;
+      suppressClickUntil = Date.now() + 120;
       var W = viewport.clientWidth || 1;
       var th = Math.max(56, W * 0.18);
       var quick = (Date.now() - d.t0) < 280 && Math.abs(d.dx) > 26;
@@ -691,10 +688,44 @@
       settle(d, go);
     } else if (d.moved) {
       suppressClickUntil = Date.now() + 90;
+    } else if (!cancelled && view === 'reader' && !animating && !isActionTarget(d.target)) {
+      // لمسة سريعة: نعدّ مباشرة عند رفع الإصبع (أسرع وأدق من انتظار حدث click)
+      suppressClickUntil = Date.now() + 420;
+      countTap();
     }
   }
-  window.addEventListener('pointerup', function (e) { endDrag(e, false); });
-  window.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+
+  if (window.PointerEvent) {
+    viewport.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragStart(e.pointerId, e.clientX, e.clientY, e.target);
+    });
+    window.addEventListener('pointermove', function (e) { dragMove(e.pointerId, e.clientX, e.clientY, e); });
+    window.addEventListener('pointerup', function (e) { dragEnd(e.pointerId, false); });
+    window.addEventListener('pointercancel', function (e) { dragEnd(e.pointerId, true); });
+  } else {
+    // متصفحات WebView القديمة التي لا تدعم Pointer Events
+    viewport.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      var t = e.touches[0];
+      dragStart(t.identifier, t.clientX, t.clientY, e.target);
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (!drag) return;
+      for (var i = 0; i < e.touches.length; i++) {
+        if (e.touches[i].identifier === drag.id) {
+          dragMove(drag.id, e.touches[i].clientX, e.touches[i].clientY, e);
+          return;
+        }
+      }
+    }, { passive: false });
+    window.addEventListener('touchend', function () {
+      if (drag) dragEnd(drag.id, false);
+    });
+    window.addEventListener('touchcancel', function () {
+      if (drag) dragEnd(drag.id, true);
+    });
+  }
 
   viewport.addEventListener('click', function (e) {
     if (view !== 'reader' || animating) return;
@@ -711,8 +742,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (view !== 'reader') return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); slide(1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); slide(-1); }
   });
 
   /* ===== التذكير اليومي ===== */
@@ -876,7 +907,7 @@
     if (b) openCollection(b.getAttribute('data-open'));
   });
   $('#backBtn').addEventListener('click', goHome);
-  resetBtn.addEventListener('click', armReset);
+  resetBtn.addEventListener('click', doReset);
   $('#remindersBtn').addEventListener('click', openReminders);
   $('#remBackBtn').addEventListener('click', goHome);
   $$('.theme-btn').forEach(function (b) {
