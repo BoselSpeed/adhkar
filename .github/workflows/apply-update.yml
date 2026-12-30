@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 jobs:
   apply:
@@ -35,16 +36,18 @@ jobs:
               echo "apply rc: 9"
             fi
           } > "$LOG" 2>&1
-          if ! grep -q 'apply rc: 0' "$LOG"; then
-            cp "$LOG" relay-log.txt
-            git add relay-log.txt
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Relay log"
-            git push origin HEAD:main
+          prc=1
+          if grep -q 'apply rc: 0' "$LOG"; then
+            git rm -q .github/workflows/apply-update.yml
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -am "Apply pending update" >> "$LOG" 2>&1
+            git push origin HEAD:main >> "$LOG" 2>&1
+            prc=$?
+          fi
+          echo "push rc: $prc" >> "$LOG"
+          if [ "$prc" != "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Relay log $(date -u +%H%M%S)" --body-file "$LOG" >> "$LOG" 2>&1
             exit 1
           fi
-          git rm -q .github/workflows/apply-update.yml
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -am "Apply pending update"
-          git push origin HEAD:main
 
       - name: Start builds
         run: |
