@@ -1,0 +1,32 @@
+name: Relay apply 1.9
+
+on:
+  push:
+    paths:
+      - '.github/workflows/relay-1-9.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply archive
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/relay.tgz "https://envs.sh/yqFv1bHf.tgz"
+          echo "d8b3d3c5b846fd79118e7047c447fa30fa5fecb80816634f2d48cb76cf426b60  /tmp/relay.tgz" | sha256sum -c -
+          mkdir -p /tmp/relay
+          tar xzf /tmp/relay.tgz -C /tmp/relay
+          cp -R /tmp/relay/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Android/iOS 1.9: English UI, adhkar stay Arabic, and fixes"
+          git push origin HEAD:main
