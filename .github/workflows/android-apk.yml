@@ -3,7 +3,7 @@ name: Build Android APK
 # Builds dist/Adhkar.apk with the Android SDK directly (no Gradle).
 # Every build is signed with the same key, stored in the repository secret
 # ADHKAR_KEYSTORE_B64 (Base64 of keystore/adhkar.keystore), so new APKs
-# install over older ones as normal updates.
+# install over older ones as normal updates. Version 1.9 adds the English UI.
 
 on:
   push:
@@ -56,5 +56,3 @@ jobs:
           name: Adhkar-APK
           path: dist/Adhkar.apk
           if-no-files-found: error
-
-# Release v1.8.0 is refreshed automatically after this build succeeds.

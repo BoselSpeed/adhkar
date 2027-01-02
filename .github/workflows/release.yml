@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 15
     env:
       GH_TOKEN: ${{ github.token }}
-      TAG: v1.8.0
+      TAG: v1.9.0
     steps:
       - name: Download newest successful builds
         run: |
@@ -41,6 +41,6 @@ jobs:
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber dl/android/Adhkar.apk dl/ios/Adhkar-iOS.ipa
           else
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target main --title "أذكار 1.8" --notes "تطبيق أذكار لـ Android و iPhone. Adhkar.apk لتطبيق الأندرويد. Adhkar-iOS.ipa لتطبيق الأيفون (غير موقّع): ثبّته مجانا لمدة 7 أيام بـ AltStore أو SideStore أو eSign، أو بشكل دائم بـ TrollStore على iOS 15.0-16.6.1 أو 16.7 RC أو 17.0 (انظر TROLLSTORE.md)." dl/android/Adhkar.apk dl/ios/Adhkar-iOS.ipa
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target main --title "أذكار 1.9" --notes "تطبيق أذكار لـ Android و iPhone. Adhkar.apk لتطبيق الأندرويد. Adhkar-iOS.ipa لتطبيق الأيفون (غير موقّع): ثبّته مجانا لمدة 7 أيام بـ AltStore أو SideStore أو eSign، أو بشكل دائم بـ TrollStore على iOS 15.0-16.6.1 أو 16.7 RC أو 17.0 (انظر TROLLSTORE.md). الجديد في 1.9: واجهة إنجليزية (زر EN/ع) مع بقاء نصوص الأذكار بالعربية، وإصلاحات في العدّ والسحب والمفضلة والإشعارات." dl/android/Adhkar.apk dl/ios/Adhkar-iOS.ipa
           fi
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets -q '.url, (.assets[] | "\(.name) \(.size) bytes")'
