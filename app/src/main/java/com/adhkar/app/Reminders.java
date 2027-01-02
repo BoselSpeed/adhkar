@@ -22,12 +22,23 @@ final class Reminders {
     static final String ACTION = "com.adhkar.app.REMINDER";
     static final String EXTRA_KEY = "key";
     private static final String PREFS = "adhkar_reminders";
+    private static final String LANG_KEY = "lang";
     private static final String[] KEYS = {"morning", "evening"};
 
     private Reminders() {}
 
     private static SharedPreferences prefs(Context c) {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    }
+
+    /** لغة الواجهة المختارة: ar أو en (تُستعمل في نص الإشعار). */
+    static String lang(Context c) {
+        return "en".equals(prefs(c).getString(LANG_KEY, "ar")) ? "en" : "ar";
+    }
+
+    static void setLang(Context c, String lang) {
+        prefs(c).edit().putString(LANG_KEY, "en".equals(lang) ? "en" : "ar").apply();
+        ensureChannel(c);
     }
 
     static boolean isOn(Context c, String key) {
@@ -147,10 +158,15 @@ final class Reminders {
     static void ensureChannel(Context c) {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm == null || nm.getNotificationChannel(CHANNEL_ID) != null) return;
+        if (nm == null) return;
+        boolean en = "en".equals(lang(c));
         NotificationChannel ch = new NotificationChannel(
-                CHANNEL_ID, "تذكير الأذكار", NotificationManager.IMPORTANCE_HIGH);
-        ch.setDescription("إشعار يومي لأذكار الصباح والمساء");
+                CHANNEL_ID,
+                en ? "Adhkar reminders" : "تذكير الأذكار",
+                NotificationManager.IMPORTANCE_HIGH);
+        ch.setDescription(en
+                ? "Daily notification for morning and evening adhkar"
+                : "إشعار يومي لأذكار الصباح والمساء");
         ch.enableVibration(true);
         nm.createNotificationChannel(ch);
     }
@@ -170,10 +186,20 @@ final class Reminders {
         if (!canNotify(c)) return;
         ensureChannel(c);
         boolean morning = "morning".equals(key);
-        String title = morning ? "أذكار الصباح" : "أذكار المساء";
-        String text = morning
-                ? "حان وقت أذكار الصباح · اضغط للبدء"
-                : "حان وقت أذكار المساء · اضغط للبدء";
+        boolean en = "en".equals(lang(c));
+        String title = morning
+                ? (en ? "Morning adhkar" : "أذكار الصباح")
+                : (en ? "Evening adhkar" : "أذكار المساء");
+        String text;
+        if (en) {
+            text = morning
+                    ? "Time for morning adhkar · Tap to start"
+                    : "Time for evening adhkar · Tap to start";
+        } else {
+            text = morning
+                    ? "حان وقت أذكار الصباح · اضغط للبدء"
+                    : "حان وقت أذكار المساء · اضغط للبدء";
+        }
 
         Intent open = new Intent(c, MainActivity.class);
         open.putExtra("section", key);

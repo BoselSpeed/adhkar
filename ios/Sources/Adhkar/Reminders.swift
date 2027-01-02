@@ -52,6 +52,11 @@ enum Reminders {
         return "{}"
     }
 
+    /// لغة الواجهة المختارة (ar أو en) لنص الإشعار.
+    static var lang: String {
+        UserDefaults.standard.string(forKey: "adhkar.lang.v1") == "en" ? "en" : "ar"
+    }
+
     private static let center = UNUserNotificationCenter.current()
 
     /// يضيف إشعارًا يوميًا متكررًا في الوقت المحدد، أو يزيله عند الإيقاف.
@@ -60,10 +65,20 @@ enum Reminders {
         center.removePendingNotificationRequests(withIdentifiers: [identifier])
         guard setting.on else { return }
         let content = UNMutableNotificationContent()
-        content.title = key == "morning" ? "أذكار الصباح" : "أذكار المساء"
-        content.body = key == "morning" ? "حان وقت أذكار الصباح" : "حان وقت أذكار المساء"
+        let en = Reminders.lang == "en"
+        if key == "morning" {
+            content.title = en ? "Morning adhkar" : "أذكار الصباح"
+            content.body = en ? "Time for morning adhkar" : "حان وقت أذكار الصباح"
+        } else {
+            content.title = en ? "Evening adhkar" : "أذكار المساء"
+            content.body = en ? "Time for evening adhkar" : "حان وقت أذكار المساء"
+        }
         content.sound = .default
-        let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: setting.hour, minute: setting.minute), repeats: true)
+        content.userInfo = ["section": key]
+        var when = DateComponents()
+        when.hour = setting.hour
+        when.minute = setting.minute
+        let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
         center.add(request, withCompletionHandler: nil)
     }

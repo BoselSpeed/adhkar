@@ -7,14 +7,145 @@
   var FAV_KEY = 'adhkar.favs.v2';
   var OLD_FAV_KEY = 'adhkar.favs.v1';
   var THEME_KEY = 'adhkar.theme.v1';
+  var LANG_KEY = 'adhkar.lang.v1';
   var POS_KEY = 'adhkar.pos.v2';
   var REM_KEY = 'adhkar.reminders.v1';
   var REM_KEYS = ['morning', 'evening'];
   var SPLIT_CHAPTER = 27; // باب أذكار الصباح والمساء
 
+  /* ===== اللغات: الواجهة عربية أو إنجليزية، ونصوص الأذكار تبقى عربية ===== */
+  var I18N = {
+    ar: {
+      langBtn: 'EN',
+      langSwitch: 'التبديل إلى الإنجليزية',
+      themeToDark: 'التبديل إلى الأسود',
+      themeToLight: 'التبديل إلى الأبيض',
+      themeToastDark: 'تم التحويل إلى الأسود',
+      themeToastLight: 'تم التحويل إلى الأبيض',
+      motionStop: 'إيقاف حركة الزخرفة',
+      motionPlay: 'تشغيل حركة الزخرفة',
+      dailyReminder: 'التذكير اليومي',
+      favTitle: 'المفضلة',
+      chaptersTitle: 'أبواب الكتاب',
+      homeFoot: 'اضغط على الصفحة مع كل مرة تقولها · للذكر التالي اسحب يسارًا أو اضغط «التالي»',
+      backHome: 'رجوع إلى الرئيسية',
+      reset: 'إعادة',
+      resetAria: 'إعادة العدّ',
+      reminderMeta: 'إشعار في الوقت الذي تختاره',
+      reminderIntro: 'اختر الوقت الذي يصلك فيه التذكير كل يوم، وأوقفه متى شئت.',
+      morningTitle: 'أذكار الصباح',
+      eveningTitle: 'أذكار المساء',
+      morningBellAria: 'تفعيل تذكير أذكار الصباح',
+      eveningBellAria: 'تفعيل تذكير أذكار المساء',
+      morningTimeAria: 'وقت تذكير أذكار الصباح',
+      eveningTimeAria: 'وقت تذكير أذكار المساء',
+      reminderOn: 'تذكير يومي',
+      reminderOff: 'التذكير متوقف',
+      reminderLabel: 'وقت التذكير',
+      reminderNote: 'يصل الإشعار كل يوم في الوقت المحدد.<br>إن لم يصل الإشعار فاسمح به من إعدادات الهاتف.',
+      remSubMorning: 'الصباح ',
+      remSubEvening: 'المساء ',
+      remOffAll: 'غير مفعّل',
+      bookmarkAdd: 'إضافة الباب إلى المفضلة',
+      bookmarkRemove: 'إزالة الباب من المفضلة',
+      favAdded: 'أُضيف إلى المفضلة',
+      favRemoved: 'أُزيل من المفضلة',
+      complete: '✓ مكتمل',
+      favTitleShort: 'المفضلة',
+      doneMark: 'تمّ الذكر',
+      numAria: 'رقم الذكر في الكتاب',
+      donePill: 'تمّ',
+      tapHint: 'اضغط للعدّ',
+      prev: 'السابق',
+      next: 'التالي',
+      prevAria: 'الذكر السابق',
+      nextAria: 'الذكر التالي',
+      swipeHint: 'اسحب يسارًا أو اضغط «التالي» للذكر التالي',
+      doneNext: 'تمّ الذكر · اسحب يسارًا أو اضغط «التالي»',
+      doneOnly: 'تمّ الذكر',
+      lastDhikr: 'هذا آخر ذكر',
+      firstDhikr: 'هذا أول ذكر',
+      resetToast: 'أُعيد العدّ',
+      notifAndroidOnly: 'الإشعارات تعمل داخل تطبيق أندرويد',
+      allowNotif: 'اسمح بالإشعارات ليصلك التذكير',
+      enableNotifSettings: 'فعّل الإشعارات من إعدادات الهاتف',
+      remStopped: 'تم إيقاف التذكير',
+      remTimeSaved: 'تم حفظ الوقت',
+      remEnabled: 'تم تفعيل التذكير',
+      remSaveFail: 'تعذّر حفظ التذكير'
+    },
+    en: {
+      langBtn: 'ع',
+      langSwitch: 'Switch to Arabic',
+      themeToDark: 'Switch to dark mode',
+      themeToLight: 'Switch to light mode',
+      themeToastDark: 'Dark mode on',
+      themeToastLight: 'Light mode on',
+      motionStop: 'Pause ornament motion',
+      motionPlay: 'Play ornament motion',
+      dailyReminder: 'Daily reminder',
+      favTitle: 'Favorites',
+      chaptersTitle: 'Book chapters',
+      homeFoot: 'Tap the page each time you say it · For the next dhikr, swipe left or tap “Next”',
+      backHome: 'Back to home',
+      reset: 'Reset',
+      resetAria: 'Reset count',
+      reminderMeta: 'A notification at the time you choose',
+      reminderIntro: 'Choose the time you get the reminder each day, and turn it off whenever you want.',
+      morningTitle: 'Morning adhkar',
+      eveningTitle: 'Evening adhkar',
+      morningBellAria: 'Turn on morning adhkar reminder',
+      eveningBellAria: 'Turn on evening adhkar reminder',
+      morningTimeAria: 'Morning adhkar reminder time',
+      eveningTimeAria: 'Evening adhkar reminder time',
+      reminderOn: 'Daily reminder',
+      reminderOff: 'Reminder is off',
+      reminderLabel: 'Reminder time',
+      reminderNote: 'The notification comes every day at the set time.<br>If it does not come, allow notifications in your phone settings.',
+      remSubMorning: 'Morning ',
+      remSubEvening: 'Evening ',
+      remOffAll: 'Off',
+      bookmarkAdd: 'Add chapter to favorites',
+      bookmarkRemove: 'Remove chapter from favorites',
+      favAdded: 'Added to favorites',
+      favRemoved: 'Removed from favorites',
+      complete: '✓ Done',
+      favTitleShort: 'Favorites',
+      doneMark: 'Dhikr complete',
+      numAria: 'Dhikr number in the book',
+      donePill: 'Done',
+      tapHint: 'Tap to count',
+      prev: 'Previous',
+      next: 'Next',
+      prevAria: 'Previous dhikr',
+      nextAria: 'Next dhikr',
+      swipeHint: 'Swipe left or tap “Next” for the next dhikr',
+      doneNext: 'Done · Swipe left or tap “Next”',
+      doneOnly: 'Done',
+      lastDhikr: 'This is the last dhikr',
+      firstDhikr: 'This is the first dhikr',
+      resetToast: 'Count reset',
+      notifAndroidOnly: 'Reminders work in the Android app',
+      allowNotif: 'Allow notifications to get the reminder',
+      enableNotifSettings: 'Turn on notifications in phone settings',
+      remStopped: 'Reminder turned off',
+      remTimeSaved: 'Time saved',
+      remEnabled: 'Reminder turned on',
+      remSaveFail: 'Could not save reminder'
+    }
+  };
+
+  var lang = (function () {
+    try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; }
+  })();
+
+  function isRtl() { return lang === 'ar'; }
+  function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.ar[key] || key; }
+
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function toAr(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
+  function num(n) { return lang === 'ar' ? toAr(n) : String(n); }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function today() {
     var d = new Date();
@@ -24,11 +155,25 @@
   function plain(s) {
     return String(s).replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '').replace(/\s+/g, ' ').trim();
   }
+  // بديل عن Element.closest يدعم متصفحات WebView القديمة
+  function closest(target, sel) {
+    var el = target;
+    while (el && el.nodeType === 1) {
+      if (el.closest) return el.closest(sel);
+      if (el.matches) { if (el.matches(sel)) return el; }
+      else if (el.msMatchesSelector && el.msMatchesSelector(sel)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
   function countLabel(n) {
-    if (n === 1) return 'ذكر واحد';
-    if (n === 2) return 'ذكران';
-    if (n >= 3 && n <= 10) return toAr(n) + ' أذكار';
-    return toAr(n) + ' ذكرًا';
+    if (lang === 'ar') {
+      if (n === 1) return 'ذكر واحد';
+      if (n === 2) return 'ذكران';
+      if (n >= 3 && n <= 10) return toAr(n) + ' أذكار';
+      return toAr(n) + ' ذكرًا';
+    }
+    return n === 1 ? '1 dhikr' : n + ' adhkar';
   }
 
   /* ===== تجهيز الكتاب والأقسام ===== */
@@ -163,9 +308,9 @@
 
   // تصفير الأعداد تلقائيًا عند دخول يوم جديد (حتى لو بقي التطبيق مفتوحًا)
   function ensureToday() {
-    var t = today();
-    if (t === day) return false;
-    day = t;
+    var t0 = today();
+    if (t0 === day) return false;
+    day = t0;
     counts = zeroCounts();
     saveCounts();
     return true;
@@ -181,7 +326,7 @@
     if (meta) meta.setAttribute('content', dark ? '#000000' : '#ffffff');
     $$('.theme-btn').forEach(function (b) {
       b.checked = !dark;
-      b.setAttribute('aria-label', dark ? 'التبديل إلى الأبيض' : 'التبديل إلى الأسود');
+      b.setAttribute('aria-label', dark ? t('themeToLight') : t('themeToDark'));
     });
     if (window.Android && window.Android.setChrome) {
       try { window.Android.setChrome(dark); } catch (e) {}
@@ -193,7 +338,7 @@
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
     applyTheme();
     haptic(10);
-    toast(theme === 'dark' ? 'تم التحويل إلى الأسود' : 'تم التحويل إلى الأبيض');
+    toast(theme === 'dark' ? t('themeToastDark') : t('themeToastLight'));
   }
 
   function haptic(ms) {
@@ -243,7 +388,7 @@
     return '' +
       '<label class="bookmark-toggle">' +
         '<input type="checkbox" class="bookmark-toggle__input" data-star="' + n + '"' + (on ? ' checked' : '') +
-          ' aria-label="' + (on ? 'إزالة الباب من المفضلة' : 'إضافة الباب إلى المفضلة') + '">' +
+          ' aria-label="' + (on ? t('bookmarkRemove') : t('bookmarkAdd')) + '">' +
         BOOKMARK_SVG +
         '<span class="bookmark-toggle__shimmer" aria-hidden="true"></span>' +
       '</label>';
@@ -252,7 +397,7 @@
   function splitBtn(key, name) {
     return '' +
       '<button type="button" class="split-btn" data-open="' + key + '" data-stat-key="' + key + '">' +
-        '<span class="split-name">' + name + '</span>' +
+        '<span class="split-name"><bdi>' + name + '</bdi></span>' +
         '<span class="sc-meta"><span class="sc-count"></span><span class="sc-prog"></span></span>' +
         '<span class="sc-bar"><i></i></span>' +
       '</button>';
@@ -262,10 +407,10 @@
     if (ch.n === SPLIT_CHAPTER) {
       return '' +
         '<div class="split-card">' +
-          '<span class="sc-num">' + toAr(ch.n) + '</span>' +
+          '<span class="sc-num">' + num(ch.n) + '</span>' +
           '<div class="sc-body">' +
             '<div class="split-head">' +
-              '<span class="sc-title">' + ch.title + '</span>' +
+              '<span class="sc-title"><bdi>' + ch.title + '</bdi></span>' +
               bookmarkBtn(ch.n) +
             '</div>' +
             '<div class="split-btns">' +
@@ -279,9 +424,9 @@
     return '' +
       '<div class="section-card">' +
         '<button type="button" class="sc-main" data-open="' + key + '" data-stat-key="' + key + '">' +
-          '<span class="sc-num">' + toAr(ch.n) + '</span>' +
+          '<span class="sc-num">' + num(ch.n) + '</span>' +
           '<span class="sc-body">' +
-            '<span class="sc-title">' + ch.title + '</span>' +
+            '<span class="sc-title"><bdi>' + ch.title + '</bdi></span>' +
             '<span class="sc-meta"><span class="sc-count"></span><span class="sc-prog"></span></span>' +
             '<span class="sc-bar"><i></i></span>' +
           '</span>' +
@@ -301,7 +446,11 @@
     favList.innerHTML = favHtml;
     chapterList.innerHTML = restHtml;
     var bm = $('#bookMeta');
-    if (bm) bm.textContent = toAr(CHAPTERS.length) + ' بابًا · ' + toAr(BOOK.length) + ' ذكرًا';
+    if (bm) {
+      bm.textContent = lang === 'ar'
+        ? toAr(CHAPTERS.length) + ' بابًا · ' + toAr(BOOK.length) + ' ذكرًا'
+        : CHAPTERS.length + ' chapters · ' + BOOK.length + ' adhkar';
+    }
   }
 
   function paintCard(root, key) {
@@ -311,7 +460,9 @@
     var count = $('.sc-count', root);
     if (bar) bar.style.width = (s.p * 100) + '%';
     if (count) count.textContent = countLabel(s.itemsTotal);
-    if (prog) prog.textContent = (s.itemsTotal && s.itemsDone >= s.itemsTotal) ? '✓ مكتمل' : toAr(Math.round(s.p * 100)) + '٪';
+    if (prog) prog.textContent = (s.itemsTotal && s.itemsDone >= s.itemsTotal)
+      ? t('complete')
+      : (lang === 'ar' ? toAr(Math.round(s.p * 100)) + '٪' : Math.round(s.p * 100) + '%');
   }
 
   function updateHome() {
@@ -350,28 +501,31 @@
     } else {
       foot = '<div class="minibar" aria-hidden="true"><i style="width:' + (n / item.c * 100) + '%"></i></div>';
     }
+    // في العربية: السابق على اليمين والتالي على اليسار. في الإنجليزية: العكس.
+    var chevPrev = isRtl() ? CHEV_R : CHEV_L;
+    var chevNext = isRtl() ? CHEV_L : CHEV_R;
     return '' +
       '<div class="page-scroll">' +
         '<div class="page-in">' +
           '<div class="page-top">' +
-            '<span class="page-ch">' + toAr(item.ch) + ' · ' + item.chTitle + '</span>' +
-            '<span class="done-mark" role="img" aria-label="تمّ الذكر">' + CHECK_SVG + '</span>' +
-            '<span class="page-num" aria-label="رقم الذكر في الكتاب">' + toAr(item.id) + '</span>' +
+            '<span class="page-ch">' + num(item.ch) + ' · <bdi>' + item.chTitle + '</bdi></span>' +
+            '<span class="done-mark" role="img" aria-label="' + t('doneMark') + '">' + CHECK_SVG + '</span>' +
+            '<span class="page-num" aria-label="' + t('numAria') + '">' + num(item.id) + '</span>' +
           '</div>' +
           '<p class="dhikr-text">' + item.t + '</p>' +
         '</div>' +
       '</div>' +
       '<footer class="page-foot">' +
         '<div class="count-row">' +
-          '<span class="dhikr-count"><b class="c-now">' + toAr(n) + '</b><span class="c-sep">/</span><span class="c-total">' + toAr(item.c) + '</span></span>' +
-          '<span class="done-pill">' + CHECK_SVG + 'تمّ</span>' +
-          '<span class="tap-hint">اضغط للعدّ</span>' +
+          '<span class="dhikr-count"><b class="c-now">' + num(n) + '</b><span class="c-sep">/</span><span class="c-total">' + num(item.c) + '</span></span>' +
+          '<span class="done-pill">' + CHECK_SVG + t('donePill') + '</span>' +
+          '<span class="tap-hint">' + t('tapHint') + '</span>' +
         '</div>' +
         foot +
         '<div class="page-nav">' +
-          '<button type="button" class="nav-btn" data-act="prev"' + (idx <= 0 ? ' disabled' : '') + ' aria-label="الذكر السابق">' + CHEV_R + 'السابق</button>' +
-          '<span class="page-pos">' + toAr(idx + 1) + ' / ' + toAr(total) + '</span>' +
-          '<button type="button" class="nav-btn" data-act="next"' + (idx >= total - 1 ? ' disabled' : '') + ' aria-label="الذكر التالي">التالي' + CHEV_L + '</button>' +
+          '<button type="button" class="nav-btn" data-act="prev"' + (idx <= 0 ? ' disabled' : '') + ' aria-label="' + t('prevAria') + '">' + chevPrev + t('prev') + '</button>' +
+          '<span class="page-pos">' + num(idx + 1) + ' / ' + num(total) + '</span>' +
+          '<button type="button" class="nav-btn" data-act="next"' + (idx >= total - 1 ? ' disabled' : '') + ' aria-label="' + t('nextAria') + '">' + t('next') + chevNext + '</button>' +
         '</div>' +
       '</footer>';
   }
@@ -394,7 +548,7 @@
   }
 
   function updateReaderMeta() {
-    readerMeta.textContent = toAr(cur + 1) + ' / ' + toAr(order.length);
+    readerMeta.textContent = num(cur + 1) + ' / ' + num(order.length);
     secBar.style.width = (order.length ? ((cur + 1) / order.length * 100) : 0) + '%';
   }
 
@@ -432,6 +586,13 @@
     window.scrollTo(0, 0);
   }
 
+  function readerTitleFor(key) {
+    if (key === 'morning') return t('morningTitle');
+    if (key === 'evening') return t('eveningTitle');
+    var col = COLLECTIONS[key];
+    return col ? (col.num ? plain(col.title) : col.title) : '';
+  }
+
   function openCollection(key, startId) {
     var col = COLLECTIONS[key];
     if (!col) return false;
@@ -448,7 +609,7 @@
       }
     }
     cur = idx;
-    readerTitle.textContent = col.num ? plain(col.title) : col.title;
+    readerTitle.textContent = readerTitleFor(key);
     showView('reader');
     renderCurrent();
     updateHome();
@@ -456,7 +617,7 @@
       hinted = true;
       var k = key;
       setTimeout(function () {
-        if (view === 'reader' && curKey === k) toast('اسحب يسارًا أو اضغط «التالي» للذكر التالي');
+        if (view === 'reader' && curKey === k) toast(t('swipeHint'));
       }, 600);
     }
     return true;
@@ -483,7 +644,7 @@
     var done = n >= item.c;
     var now = $('.c-now', el);
     if (now) {
-      now.textContent = toAr(n);
+      now.textContent = num(n);
       now.classList.remove('pop');
       void now.offsetWidth;
       now.classList.add('pop');
@@ -500,7 +661,7 @@
       el.classList.add('just-done');
       setTimeout(function () { el.classList.remove('just-done'); }, 650);
       haptic(30);
-      toast(cur < order.length - 1 ? 'تمّ الذكر · اسحب يسارًا أو اضغط «التالي»' : 'تمّ الذكر');
+      toast(cur < order.length - 1 ? t('doneNext') : t('doneOnly'));
     } else {
       haptic(9);
     }
@@ -519,7 +680,7 @@
     haptic(14);
     buildHome();
     updateHome();
-    toast(wasFav ? 'أُزيل من المفضلة' : 'أُضيف إلى المفضلة');
+    toast(wasFav ? t('favRemoved') : t('favAdded'));
   }
 
   function doReset() {
@@ -529,11 +690,11 @@
     renderCurrent();
     updateHome();
     haptic(15);
-    toast('أُعيد العدّ');
+    toast(t('resetToast'));
   }
 
 
-  /* ===== التنقل بين الصفحات: التالي إلى اليسار (اتجاه العربية) ===== */
+  /* ===== التنقل بين الصفحات: إلى اليسار = التالي دائمًا (اتجاه القراءة) ===== */
   function startPreview(dir) {
     var ni = cur + dir;
     if (ni < 0 || ni >= order.length) return;
@@ -584,7 +745,7 @@
         setTimeout(function () { if (mySeq === pageSeq) animating = false; }, 250);
       }
       if (Math.abs(dir.dx) > Math.max(56, W * 0.18)) {
-        toast(dir.dir > 0 ? 'هذا آخر ذكر' : 'هذا أول ذكر');
+        toast(dir.dir > 0 ? t('lastDhikr') : t('firstDhikr'));
       }
     }
   }
@@ -593,7 +754,7 @@
     if (view !== 'reader' || animating || !currentEl) return;
     var ni = cur + dir;
     if (ni < 0 || ni >= order.length) {
-      toast(dir > 0 ? 'هذا آخر ذكر' : 'هذا أول ذكر');
+      toast(dir > 0 ? t('lastDhikr') : t('firstDhikr'));
       return;
     }
     var W = viewport.clientWidth || 1;
@@ -670,7 +831,7 @@
   }
 
   function isActionTarget(target) {
-    return !!(target && target.closest && target.closest('[data-act]'));
+    return !!closest(target, '[data-act]');
   }
 
   function dragEnd(id, cancelled) {
@@ -707,8 +868,8 @@
     // متصفحات WebView القديمة التي لا تدعم Pointer Events
     viewport.addEventListener('touchstart', function (e) {
       if (e.touches.length !== 1) return;
-      var t = e.touches[0];
-      dragStart(t.identifier, t.clientX, t.clientY, e.target);
+      var tt = e.touches[0];
+      dragStart(tt.identifier, tt.clientX, tt.clientY, e.target);
     }, { passive: true });
     window.addEventListener('touchmove', function (e) {
       if (!drag) return;
@@ -730,7 +891,7 @@
   viewport.addEventListener('click', function (e) {
     if (view !== 'reader' || animating) return;
     if (Date.now() < suppressClickUntil) return;
-    var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+    var btn = closest(e.target, '[data-act]');
     if (btn) {
       var act = btn.getAttribute('data-act');
       if (act === 'prev') slide(-1);
@@ -742,8 +903,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (view !== 'reader') return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); slide(1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); slide(-1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); slide(isRtl() ? 1 : -1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); slide(isRtl() ? -1 : 1); }
   });
 
   /* ===== التذكير اليومي ===== */
@@ -765,7 +926,8 @@
   function formatTime(h, m) {
     var h12 = h % 12;
     if (h12 === 0) h12 = 12;
-    return toAr(h12) + ':' + toAr(pad2(m)) + ' ' + (h < 12 ? 'ص' : 'م');
+    if (lang === 'ar') return toAr(h12) + ':' + toAr(pad2(m)) + ' ' + (h < 12 ? 'ص' : 'م');
+    return h12 + ':' + pad2(m) + ' ' + (h < 12 ? 'AM' : 'PM');
   }
 
   function loadReminders() {
@@ -794,17 +956,17 @@
       var card = remindersEl.querySelector('.rem-card[data-key="' + k + '"]');
       if (card) card.classList.toggle('off', !remState[k].on);
       var state = document.getElementById('rem-' + k + '-state');
-      if (state) state.textContent = remState[k].on ? 'تذكير يومي' : 'التذكير متوقف';
+      if (state) state.textContent = remState[k].on ? t('reminderOn') : t('reminderOff');
     });
     var sub = $('#reSub');
     if (sub) {
       var parts = [];
       REM_KEYS.forEach(function (k) {
         if (remState[k].on) {
-          parts.push((k === 'morning' ? 'الصباح ' : 'المساء ') + formatTime(remState[k].hour, remState[k].minute));
+          parts.push((k === 'morning' ? t('remSubMorning') : t('remSubEvening')) + formatTime(remState[k].hour, remState[k].minute));
         }
       });
-      sub.textContent = parts.length ? parts.join(' · ') : 'غير مفعّل';
+      sub.textContent = parts.length ? parts.join(' · ') : t('remOffAll');
     }
   }
 
@@ -812,17 +974,17 @@
     var st = remState[k];
     if (!(window.Android && window.Android.setReminder)) {
       try { localStorage.setItem(REM_KEY, JSON.stringify(remState)); } catch (e) {}
-      toast('الإشعارات تعمل داخل تطبيق أندرويد');
+      toast(t('notifAndroidOnly'));
       return;
     }
     var res = 'error';
     try { res = String(window.Android.setReminder(k, st.on, st.hour, st.minute)); } catch (e) { res = 'error'; }
-    if (res === 'needPermission') toast('اسمح بالإشعارات ليصلك التذكير');
-    else if (res === 'blocked') toast('فعّل الإشعارات من إعدادات الهاتف');
+    if (res === 'needPermission') toast(t('allowNotif'));
+    else if (res === 'blocked') toast(t('enableNotifSettings'));
     else if (res === 'ok') {
-      if (!st.on) toast('تم إيقاف التذكير');
-      else toast(timeChanged ? 'تم حفظ الوقت' : 'تم تفعيل التذكير');
-    } else toast('تعذّر حفظ التذكير');
+      if (!st.on) toast(t('remStopped'));
+      else toast(timeChanged ? t('remTimeSaved') : t('remEnabled'));
+    } else toast(t('remSaveFail'));
   }
 
   function openReminders() {
@@ -843,10 +1005,10 @@
     }
     if (remTime[k]) {
       remTime[k].addEventListener('change', function () {
-        var t = parseTime(remTime[k].value);
-        if (!t) { paintReminders(); return; }
-        remState[k].hour = t.hour;
-        remState[k].minute = t.minute;
+        var tt = parseTime(remTime[k].value);
+        if (!tt) { paintReminders(); return; }
+        remState[k].hour = tt.hour;
+        remState[k].minute = tt.minute;
         paintReminders();
         saveReminder(k, true);
       });
@@ -854,7 +1016,7 @@
   });
 
   window.__notifyPermission = function (granted) {
-    toast(granted ? 'تم تفعيل التذكير' : 'فعّل الإشعارات من إعدادات الهاتف');
+    toast(granted ? t('remEnabled') : t('enableNotifSettings'));
   };
 
   /* ===== زر الرجوع في الهاتف ===== */
@@ -881,7 +1043,7 @@
     if (!homeHead || !motionBtn) return;
     homeHead.classList.toggle('motion-paused', motionPaused);
     motionBtn.setAttribute('aria-pressed', motionPaused ? 'true' : 'false');
-    motionBtn.setAttribute('aria-label', motionPaused ? 'تشغيل حركة الزخرفة' : 'إيقاف حركة الزخرفة');
+    motionBtn.setAttribute('aria-label', motionPaused ? t('motionPlay') : t('motionStop'));
   }
   if (homeHead && motionBtn) {
     if (reduceMotion && reduceMotion.matches) homeHead.classList.remove('motion-intro');
@@ -898,12 +1060,57 @@
     paintMotion();
   }
 
+  /* ===== اللغة: تحديث النصوص والاتجاه ===== */
+  function applyLanguage() {
+    var root = document.documentElement;
+    var rtl = isRtl();
+    root.setAttribute('lang', rtl ? 'ar' : 'en');
+    root.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    $$('[data-i18n-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-html');
+      if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    $$('[data-i18n-aria]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-aria');
+      if (I18N[lang][k] !== undefined) el.setAttribute('aria-label', I18N[lang][k]);
+    });
+    $$('.lang-btn').forEach(function (b) {
+      b.textContent = t('langBtn');
+      b.setAttribute('aria-label', t('langSwitch'));
+    });
+    if (window.Android && window.Android.setLang) {
+      try { window.Android.setLang(lang); } catch (e) {}
+    }
+    applyTheme();
+    paintMotion();
+    buildHome();
+    updateHome();
+    paintReminders();
+    if (view === 'reader' && currentItem) {
+      readerTitle.textContent = readerTitleFor(curKey);
+      renderCurrent();
+    }
+  }
+
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    hinted = false;
+    applyLanguage();
+    haptic(10);
+    toast(lang === 'en' ? 'English interface' : 'الواجهة بالعربية');
+  }
+
   /* ===== الأحداث ===== */
   document.addEventListener('click', function (e) {
     if (view !== 'home') return;
-    var s = e.target.closest ? e.target.closest('[data-star]') : null;
+    var s = closest(e.target, '[data-star]');
     if (s) { toggleFav(parseInt(s.getAttribute('data-star'), 10)); return; }
-    var b = e.target.closest ? e.target.closest('[data-open]') : null;
+    var b = closest(e.target, '[data-open]');
     if (b) openCollection(b.getAttribute('data-open'));
   });
   $('#backBtn').addEventListener('click', goHome);
@@ -913,6 +1120,9 @@
   $$('.theme-btn').forEach(function (b) {
     b.addEventListener('click', toggleTheme);
   });
+  $$('.lang-btn').forEach(function (b) {
+    b.addEventListener('click', toggleLang);
+  });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
     if (ensureToday()) {
@@ -921,9 +1131,6 @@
     }
   });
 
-  buildHome();
   loadReminders();
-  paintReminders();
-  updateHome();
-  applyTheme();
+  applyLanguage();
 })();

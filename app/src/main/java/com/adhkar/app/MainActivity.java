@@ -156,6 +156,12 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** لغة الواجهة (ar أو en) لتظهر الإشعارات بنفس اللغة. */
+        @JavascriptInterface
+        public void setLang(final String lang) {
+            Reminders.setLang(MainActivity.this, lang);
+        }
+
         /** إعدادات التذكير اليومي الحالية. */
         @JavascriptInterface
         public String getReminders() {

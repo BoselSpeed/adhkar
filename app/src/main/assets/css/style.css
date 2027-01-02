@@ -80,6 +80,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 button, label, input { touch-action: manipulation; }
 svg { display: block; }
 
+/* ===== زر تبديل اللغة (ع / EN) ===== */
+.lang-btn { font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: .02em; }
+.home-lang { position: absolute; top: 0; inset-inline-end: 52px; z-index: 2; }
+
+/* ===== اتجاه إنجليزي (LTR): عكس الأسهم والاتجاهات فقط، ونصوص الأذكار تبقى عربية ===== */
+html[dir="ltr"] #backBtn svg,
+html[dir="ltr"] #remBackBtn svg,
+html[dir="ltr"] .sc-go { transform: scaleX(-1); }
+html[dir="ltr"] .dhikr-text { direction: rtl; }
+
 /* ===== الشاشات ===== */
 .screen { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .screen[hidden] { display: none; }
@@ -220,13 +230,13 @@ svg { display: block; }
 .home-cards { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
 .section-card {
   display: flex; align-items: center; gap: 2px; width: 100%;
-  padding: 6px 12px 6px 4px; border: 1.5px solid var(--ink); border-radius: 20px;
+  padding-block: 6px; padding-inline: 12px 4px; border: 1.5px solid var(--ink); border-radius: 20px;
   background: transparent; color: var(--ink);
   transition: background-color .3s ease, border-color .3s ease;
 }
 .sc-main {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px;
-  text-align: right; padding: 5px 0; border-radius: 14px;
+  text-align: start; padding: 5px 0; border-radius: 14px;
   transition: transform .12s ease, background-color .2s ease;
 }
 .sc-main:active { transform: scale(.985); background: var(--tap); }
@@ -258,9 +268,11 @@ html[data-theme="dark"] .bookmark-toggle { --bm-shine: rgba(255, 255, 255, .3); 
   opacity: 0;
   transition: all 0.2s ease;
 }
-.bookmark-toggle:hover:before {
-  transform: scale(1);
-  opacity: 1;
+@media (hover: hover) {
+  .bookmark-toggle:hover:before {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 .bookmark-toggle:active:before {
   transform: scale(0.8);
@@ -311,8 +323,10 @@ html[data-theme="dark"] .bookmark-toggle { --bm-shine: rgba(255, 255, 255, .3); 
   background: var(--bm-shine);
   transition: transform 1s ease;
 }
-.bookmark-toggle:hover .bookmark-toggle__shimmer {
-  transform: skew(-13deg) translateX(110%);
+@media (hover: hover) {
+  .bookmark-toggle:hover .bookmark-toggle__shimmer {
+    transform: skew(-13deg) translateX(110%);
+  }
 }
 @keyframes bookmark-booking {
   0% {
@@ -358,7 +372,7 @@ html[data-theme="dark"] .bookmark-toggle { --bm-shine: rgba(255, 255, 255, .3); 
 .split-head .sc-title { flex: 1; min-width: 0; margin-top: 9px; }
 .split-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
 .split-btn {
-  display: flex; flex-direction: column; gap: 5px; text-align: right;
+  display: flex; flex-direction: column; gap: 5px; text-align: start;
   padding: 9px 10px; border: 1px solid var(--line); border-radius: 14px;
   background: transparent; color: var(--ink);
   transition: transform .12s ease, background-color .2s ease;
@@ -377,7 +391,7 @@ html[data-theme="dark"] .bookmark-toggle { --bm-shine: rgba(255, 255, 255, .3); 
 
 /* زر التذكير في الرئيسية */
 .reminders-entry {
-  display: flex; align-items: center; gap: 12px; width: 100%; text-align: right;
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: start;
   margin-top: 16px; padding: 11px 15px;
   border: 1.5px solid var(--line); border-radius: 18px;
   color: var(--ink); background: transparent;
@@ -460,15 +474,17 @@ html[data-theme="dark"] .bookmark-toggle { --bm-shine: rgba(255, 255, 255, .3); 
   width: 20px;
   fill: var(--main-color);
 }
-.refresh-btn:hover {
-  background: var(--bg-color);
-}
-.refresh-btn:hover .refresh-btn__text {
-  color: transparent;
-}
-.refresh-btn:hover .refresh-btn__icon {
-  width: 148px;
-  transform: translateX(0);
+@media (hover: hover) {
+  .refresh-btn:hover {
+    background: var(--bg-color);
+  }
+  .refresh-btn:hover .refresh-btn__text {
+    color: transparent;
+  }
+  .refresh-btn:hover .refresh-btn__icon {
+    width: 148px;
+    transform: translateX(0);
+  }
 }
 .refresh-btn:active {
   transform: translate(3px, 3px);

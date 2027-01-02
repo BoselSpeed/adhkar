@@ -56,6 +56,9 @@ enum BridgeScript {
             vibrate: function (ms) {
               post({ type: 'vibrate', ms: parseInt(ms, 10) || 10 });
             },
+            setLang: function (lang) {
+              post({ type: 'lang', lang: String(lang) });
+            },
             getReminders: function () {
               return window.__remindersJSON || null;
             },
@@ -100,6 +103,8 @@ final class WebBridge: NSObject, WKScriptMessageHandler {
             model?.setDark(body["dark"] as? Bool ?? false)
         case "vibrate":
             model?.vibrate(body["ms"] as? Int ?? 10)
+        case "lang":
+            model?.setLang(body["lang"] as? String ?? "ar")
         case "setReminder":
             model?.setReminder(
                 key: body["key"] as? String ?? "",

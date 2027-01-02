@@ -62,6 +62,13 @@ final class AppModel: ObservableObject {
         generator.impactOccurred()
     }
 
+    /// يغيّر لغة الإشعارات (ar أو en) ويعيد جدولتها بالنص الجديد.
+    func setLang(_ lang: String) {
+        let value = lang == "en" ? "en" : "ar"
+        UserDefaults.standard.set(value, forKey: "adhkar.lang.v1")
+        Reminders.applyAll()
+    }
+
     /// يحفظ وقت التذكير ويجدول الإشعار اليومي.
     func setReminder(key: String, on: Bool, hour: Int, minute: Int) {
         guard key == "morning" || key == "evening" else { return }
